@@ -1,0 +1,220 @@
+:root {
+  --bg: #f4f6fb;
+  --card: #ffffff;
+  --text: #17202a;
+  --muted: #637083;
+  --accent: #1f6feb;
+  --positive: #138a36;
+  --negative: #c92a2a;
+  --border: #dce3ec;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 22px;
+  background: var(--card);
+  border-bottom: 1px solid var(--border);
+}
+
+h1 {
+  margin: 0 0 4px;
+  font-size: 1.35rem;
+}
+
+.subtitle {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.pill {
+  background: #e8f0ff;
+  color: #0a4abf;
+  border: 1px solid #bfd4ff;
+  padding: 6px 10px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+}
+
+.layout {
+  max-width: 1100px;
+  margin: 18px auto;
+  padding: 0 16px 30px;
+  display: grid;
+  gap: 16px;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px;
+}
+
+h2 {
+  margin: 0 0 10px;
+  font-size: 1.05rem;
+}
+
+.hint {
+  margin: 0 0 10px;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+input[type="file"],
+select,
+input[type="text"],
+button {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px 10px;
+  font-size: 0.92rem;
+}
+
+button {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: white;
+  cursor: pointer;
+}
+
+button:hover {
+  opacity: 0.9;
+}
+
+.checkbox-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.table-wrap {
+  margin-top: 12px;
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 600px;
+}
+
+th,
+td {
+  border-bottom: 1px solid var(--border);
+  padding: 8px;
+  text-align: left;
+  font-size: 0.9rem;
+}
+
+th {
+  background: #f8faff;
+}
+
+.price-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 10px;
+}
+
+.recommendation-box {
+  margin-top: 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px;
+  background: #f9fbff;
+}
+
+.recommendation-box h3 {
+  margin: 0 0 8px;
+  font-size: 0.98rem;
+}
+
+.recommendation-box ul {
+  margin: 0;
+  padding-left: 18px;
+}
+
+.recommendation-box li {
+  margin-bottom: 6px;
+  font-size: 0.9rem;
+}
+
+.price-card {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px;
+}
+
+.price-card h3 {
+  margin: 0 0 8px;
+  font-size: 0.95rem;
+}
+
+.price-value {
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.delta {
+  font-size: 0.86rem;
+}
+
+.up {
+  color: var(--negative);
+}
+
+.down {
+  color: var(--positive);
+}
+
+.chat-box {
+  height: 220px;
+  overflow-y: auto;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px;
+  background: #fbfcff;
+}
+
+.chat-msg {
+  margin-bottom: 10px;
+  font-size: 0.92rem;
+}
+
+.chat-msg .role {
+  display: block;
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.chat-form {
+  margin-top: 10px;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px;
+}

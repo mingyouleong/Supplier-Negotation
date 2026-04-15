@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Supplier Negotiation Dashboard</title>
+    <link rel="stylesheet" href="./styles.css" />
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <h1>Lidl & Kaufland Supplier Negotiation Dashboard</h1>
+        <p class="subtitle">Costing insights, live benchmarks, and procurement Q&A</p>
+      </div>
+      <span class="pill">Prototype Frontend</span>
+    </header>
+
+    <main class="layout">
+      <section class="card">
+        <h2>1) Upload Supplier Costing (Excel)</h2>
+        <p class="hint">Upload `.xlsx`/`.xls` with columns like: Supplier, Product, Unit Price, Currency.</p>
+        <input id="excelFileInput" type="file" accept=".xlsx,.xls" />
+        <button id="removeExcelBtn" type="button">Remove File</button>
+        <div class="table-wrap">
+          <table id="excelPreviewTable">
+            <thead></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>2) Live Market Benchmarking</h2>
+        <div class="controls">
+          <label for="productSelect">Product Type</label>
+          <select id="productSelect">
+            <option>Dairy</option>
+            <option>Meat</option>
+            <option>Packaging</option>
+            <option>Wheat</option>
+            <option>Coffee</option>
+            <option>Palm Oil</option>
+          </select>
+          <label for="productItemSelect">Product</label>
+          <select id="productItemSelect">
+            <option value="">All Products</option>
+          </select>
+          <label for="currencySelect">Currency</label>
+          <select id="currencySelect">
+            <option value="USD">USD</option>
+            <option value="SGD">SGD</option>
+            <option value="EUR">EUR</option>
+            <option value="GBP">GBP</option>
+            <option value="HKD">HKD</option>
+          </select>
+          <button id="refreshNowBtn">Refresh Prices</button>
+          <label class="checkbox-row">
+            <input id="autoRefreshToggle" type="checkbox" checked />
+            Auto-refresh every 10s
+          </label>
+        </div>
+        <div class="price-grid" id="priceGrid"></div>
+        <div class="recommendation-box">
+          <h3>Buyer Recommendation</h3>
+          <ul id="buyerRecommendationList"></ul>
+        </div>
+        <h3>Similar Product Benchmark by Brand</h3>
+        <div class="table-wrap" id="brandBenchmarkWrap">
+          <table id="brandBenchmarkTable">
+            <thead></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <p class="hint">Prices are simulated now. Replace `fetchMarketPrices()` with commodity API/web-scrape backend later.</p>
+      </section>
+
+      <section class="card">
+        <h2>3) Negotiation Assistant (Frontend Stub)</h2>
+        <p class="hint">
+          Ask procurement questions (example: "What is the trend for dairy in the past week?").
+          This currently uses local logic + mock response.
+        </p>
+        <div class="chat-box" id="chatBox"></div>
+        <form id="chatForm" class="chat-form">
+          <input id="chatInput" type="text" placeholder="Ask about commodity prices..." required />
+          <button type="submit">Ask</button>
+        </form>
+      </section>
+    </main>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
